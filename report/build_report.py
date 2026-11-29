@@ -14,6 +14,8 @@ from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
     Image as PDFImage,
     KeepTogether,
@@ -109,15 +111,18 @@ def parse_blocks(text: str):
 
 def split_inline(text: str):
     """Return text/format tuples for the report's bold, code, and link syntax."""
-    # Match code before single-star emphasis so allele names such as CYP2C19*2 stay intact.
-    token = re.compile(r"(\*\*.*?\*\*|`[^`]+`|(?<![\w*])\*(?!\*).*?(?<!\*)\*(?![\w*])|\[[^\]]+\]\([^)]+\))")
+    # URLs are opaque tokens: their query strings, underscores and allele stars
+    # must not be interpreted as Markdown emphasis or split as formatting.
+    token = re.compile(r"(https?://[^\s<>]+|\*\*.*?\*\*|`[^`]+`|(?<![\w*])\*(?!\*).*?(?<!\*)\*(?![\w*])|\[[^\]]+\]\([^)]+\))")
     chunks = []
     pos = 0
     for m in token.finditer(text):
         if m.start() > pos:
             chunks.append((text[pos:m.start()], "normal"))
         value = m.group()
-        if value.startswith("**"):
+        if value.startswith(("http://", "https://")):
+            chunks.append((value, "url"))
+        elif value.startswith("**"):
             chunks.append((value[2:-2], "bold"))
         elif value.startswith("`"):
             chunks.append((value[1:-1], "code"))
@@ -134,12 +139,15 @@ def split_inline(text: str):
 
 
 def pdf_markup(text: str) -> str:
-    # Keep dash separators visibly apart from adjacent URLs in the rendered PDF.
-    text = text.replace("µ", "u").replace("→", "->")
-    text = re.sub(r"\s*[—–]\s*", " - ", text)
     pieces = []
     for value, style in split_inline(text):
-        value = html.escape(value)
+        if style == "url":
+            # Escape URL query ampersands for ReportLab's XML parser, then add
+            # wrap opportunities after complete entities so `&amp;` stays valid.
+            value = html.escape(value, quote=False)
+            value = re.sub(r"(&amp;|[/?=._-])", lambda match: match.group(1) + "\u200b", value)
+        else:
+            value = html.escape(value)
         if style == "bold":
             value = f"<b>{value}</b>"
         elif style == "italic":
@@ -150,24 +158,61 @@ def pdf_markup(text: str) -> str:
     return "".join(pieces)
 
 
+def register_unicode_fonts():
+    """Register DejaVu Sans for Greek, arrows, and typographic dashes in PDFs."""
+    candidates = []
+    try:
+        import matplotlib
+        candidates.append(Path(matplotlib.get_data_path()) / "fonts" / "ttf")
+    except Exception:
+        pass
+    candidates.extend(Path.home().glob("miniconda3/lib/python*/site-packages/matplotlib/mpl-data/fonts/ttf"))
+    candidates.extend(Path.home().glob("miniconda3/pkgs/matplotlib-base-*/lib/python*/site-packages/matplotlib/mpl-data/fonts/ttf"))
+    candidates.extend([Path("/System/Library/Fonts"), Path("/Library/Fonts")])
+    names = {
+        "ReportUnicode": ("DejaVuSans.ttf", ["Arial Unicode.ttf", "Arial.ttf"]),
+        "ReportUnicode-Bold": ("DejaVuSans-Bold.ttf", ["Arial Bold.ttf", "Arial.ttf"]),
+        "ReportUnicode-Oblique": ("DejaVuSans-Oblique.ttf", ["Arial.ttf"]),
+        "ReportUnicode-BoldOblique": ("DejaVuSans-BoldOblique.ttf", ["Arial Bold.ttf"]),
+    }
+    paths = {}
+    for family, (filename, fallbacks) in names.items():
+        found = next((base / filename for base in candidates if (base / filename).is_file()), None)
+        if found is None:
+            found = next((base / fallback for base in candidates for fallback in fallbacks if (base / fallback).is_file()), None)
+        if found is None:
+            raise FileNotFoundError(f"Unicode TTF font not found for {family}")
+        pdfmetrics.registerFont(TTFont(family, str(found)))
+        paths[family] = found
+    pdfmetrics.registerFontFamily("ReportUnicode", normal="ReportUnicode", bold="ReportUnicode-Bold", italic="ReportUnicode-Oblique", boldItalic="ReportUnicode-BoldOblique")
+    return paths
+
+
 def image_path(raw: str) -> Path:
-    # Images are referenced as `experiment/fig1_...`; SOURCE lives at
-    # project/report/Final_Report.md, so the project root is SOURCE.parent.parent.
-    path = (SOURCE.parent.parent / raw).resolve()
-    if not path.is_file():
-        raise FileNotFoundError(f"Report image is missing: {raw}")
-    return path
+    # Markdown paths are relative to the report file. Older report entries may
+    # instead be rooted at the repository, so check both conventions.
+    cleaned = raw.strip()
+    candidates = [
+        (SOURCE.parent / cleaned).resolve(),
+        (SOURCE.parent.parent / cleaned).resolve(),
+    ]
+    for path in candidates:
+        if path.is_file():
+            return path
+    checked = ", ".join(str(path) for path in candidates)
+    raise FileNotFoundError(f"Report image is missing: {cleaned} (checked: {checked})")
 
 
 def make_pdf(blocks):
+    register_unicode_fonts()
     styles = getSampleStyleSheet()
-    styles.add(ParagraphStyle(name="ReportTitle", parent=styles["Title"], fontName="Helvetica-Bold", fontSize=16, leading=19, textColor=colors.HexColor("#18324b"), alignment=TA_LEFT, spaceAfter=5))
-    styles.add(ParagraphStyle(name="ReportH2", parent=styles["Heading2"], fontName="Helvetica-Bold", fontSize=11.2, leading=13, textColor=colors.HexColor("#18324b"), spaceBefore=7, spaceAfter=3, keepWithNext=True))
-    styles.add(ParagraphStyle(name="ReportH3", parent=styles["Heading3"], fontName="Helvetica-Bold", fontSize=9.4, leading=11, textColor=colors.HexColor("#264b68"), spaceBefore=5, spaceAfter=2, keepWithNext=True))
-    styles.add(ParagraphStyle(name="ReportBody", parent=styles["BodyText"], fontName="Helvetica", fontSize=7.4, leading=8.5, spaceAfter=2.0, alignment=TA_LEFT, splitLongWords=True))
-    styles.add(ParagraphStyle(name="ReportReference", parent=styles["BodyText"], fontName="Helvetica", fontSize=6.2, leading=6.4, spaceAfter=0.5, alignment=TA_LEFT, splitLongWords=True))
-    styles.add(ParagraphStyle(name="ReportSmall", parent=styles["BodyText"], fontName="Helvetica", fontSize=6.7, leading=7.6, spaceAfter=0))
-    styles.add(ParagraphStyle(name="ReportCaption", parent=styles["BodyText"], fontName="Helvetica", fontSize=7.0, leading=8, alignment=TA_CENTER, spaceBefore=1, spaceAfter=2))
+    styles.add(ParagraphStyle(name="ReportTitle", parent=styles["Title"], fontName="ReportUnicode-Bold", fontSize=16, leading=19, textColor=colors.HexColor("#18324b"), alignment=TA_LEFT, spaceAfter=5))
+    styles.add(ParagraphStyle(name="ReportH2", parent=styles["Heading2"], fontName="ReportUnicode-Bold", fontSize=11.2, leading=13, textColor=colors.HexColor("#18324b"), spaceBefore=7, spaceAfter=3, keepWithNext=True))
+    styles.add(ParagraphStyle(name="ReportH3", parent=styles["Heading3"], fontName="ReportUnicode-Bold", fontSize=9.4, leading=11, textColor=colors.HexColor("#264b68"), spaceBefore=5, spaceAfter=2, keepWithNext=True))
+    styles.add(ParagraphStyle(name="ReportBody", parent=styles["BodyText"], fontName="ReportUnicode", fontSize=8.6, leading=9.6, spaceAfter=2.0, alignment=TA_LEFT, splitLongWords=True))
+    styles.add(ParagraphStyle(name="ReportReference", parent=styles["BodyText"], fontName="ReportUnicode", fontSize=6.2, leading=6.6, spaceAfter=0.25, alignment=TA_LEFT, splitLongWords=True))
+    styles.add(ParagraphStyle(name="ReportSmall", parent=styles["BodyText"], fontName="ReportUnicode", fontSize=7.2, leading=8, spaceAfter=0))
+    styles.add(ParagraphStyle(name="ReportCaption", parent=styles["BodyText"], fontName="ReportUnicode", fontSize=8.6, leading=9.6, alignment=TA_CENTER, spaceBefore=1, spaceAfter=2))
     story = []
     def heading_flowable(payload):
         level, heading_text = payload
@@ -178,36 +223,31 @@ def make_pdf(blocks):
     references_seen = False
     while index < len(blocks):
         kind, payload = blocks[index]
+        if kind == "paragraph" and payload.startswith("**Table 2.") and index + 1 < len(blocks) and blocks[index + 1][0] == "table" and len(blocks[index + 1][1]) <= 9:
+            rows = blocks[index + 1][1]
+            data = [[Paragraph(pdf_markup(cell), styles["ReportSmall"]) for cell in row] for row in rows]
+            usable = A4[0] - 22 * mm
+            ncols = max(map(len, rows))
+            widths = [usable / ncols] * ncols
+            if ncols == 7:
+                widths[-1] += 16 * mm
+                widths[0] -= 4 * mm
+                widths[1] -= 4 * mm
+                widths[2] -= 4 * mm
+                widths[3] -= 2 * mm
+                widths[4] -= 2 * mm
+            table = PDFTable(data, colWidths=widths, repeatRows=1, hAlign="LEFT")
+            table.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e8eef3")), ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#b9c5cf")), ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 3), ("TOPPADDING", (0, 0), (-1, -1), 2.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5)]))
+            story.append(KeepTogether([Paragraph(pdf_markup(payload), styles["ReportBody"]), table]))
+            story.append(Spacer(1, 3))
+            index += 2
+            continue
         if kind == "heading" and payload[0] == 2 and payload[1].strip().lower() == "references":
             if references_seen:
                 index += 1
                 continue
             references_seen = True
             in_references = True
-        if kind == "heading" and payload[0] == 2 and index + 1 < len(blocks):
-            next_kind, next_payload = blocks[index + 1]
-            if next_kind == "figure" or (next_kind == "table" and len(next_payload) <= 8):
-                group = [heading_flowable(payload)]
-                if next_kind == "figure":
-                    _alt, raw, caption = next_payload
-                    img_path = image_path(raw)
-                    if not img_path.is_file():
-                        raise FileNotFoundError(f"Report image is missing: {raw}")
-                    max_w, max_h = A4[0] - 30 * mm, 72 * mm
-                    img = PDFImage(str(img_path), width=max_w, height=max_h, kind="proportional")
-                    img._restrictSize(max_w, max_h)
-                    cap = Paragraph(pdf_markup(caption), styles["ReportCaption"]) if caption else Spacer(1, 1)
-                    group.append(KeepTogether([img, cap]))
-                else:
-                    rows = next_payload
-                    data = [[Paragraph(pdf_markup(cell), styles["ReportSmall"]) for cell in row] for row in rows]
-                    usable = A4[0] - 30 * mm
-                    table = PDFTable(data, colWidths=[usable / max(map(len, rows))] * max(map(len, rows)), repeatRows=1, hAlign="LEFT")
-                    table.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e8eef3")), ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#b9c5cf")), ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 3), ("TOPPADDING", (0, 0), (-1, -1), 2.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5)]))
-                    group.append(table)
-                story.append(KeepTogether(group))
-                index += 2
-                continue
         if kind == "heading":
             level, text = payload
             if level == 1:
@@ -231,23 +271,28 @@ def make_pdf(blocks):
             table.setStyle(TableStyle([
                 ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e8eef3")),
                 ("TEXTCOLOR", (0, 0), (-1, 0), colors.HexColor("#18324b")),
-                ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                ("FONTNAME", (0, 0), (-1, 0), "ReportUnicode-Bold"),
                 ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#b9c5cf")),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 3),
                 ("TOPPADDING", (0, 0), (-1, -1), 2.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
             ]))
-            story.extend([table, Spacer(1, 3)])
+            if payload and payload[0][:2] == ["Field", "Value"]:
+                story.append(KeepTogether([table]))
+            else:
+                story.append(table)
+            story.append(Spacer(1, 3))
         elif kind == "figure":
             alt, raw, caption = payload
             p = image_path(raw)
-            max_w, max_h = A4[0] - 30 * mm, 72 * mm
+            n = re.search(r"fig(\d+)", raw, re.I)
+            max_w, max_h = A4[0] - 22 * mm, {"1": 72, "2": 64, "3": 62}.get(n.group(1) if n else "", 62) * mm
             img = PDFImage(str(p), width=max_w, height=max_h, kind="proportional")
             img._restrictSize(max_w, max_h)
             caption_p = Paragraph(pdf_markup(caption), styles["ReportCaption"]) if caption else Spacer(1, 1)
             story.append(KeepTogether([img, caption_p]))
         index += 1
-    doc = SimpleDocTemplate(str(PDF_OUT), pagesize=A4, rightMargin=11*mm, leftMargin=11*mm, topMargin=10*mm, bottomMargin=10*mm, title="Evidence-Bounded Integrated Audit", author="")
+    doc = SimpleDocTemplate(str(PDF_OUT), pagesize=A4, rightMargin=11*mm, leftMargin=11*mm, topMargin=10*mm, bottomMargin=7*mm, title="Evidence-Bounded Integrated Audit", author="")
     doc.build(story)
 
 

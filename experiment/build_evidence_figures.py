@@ -51,17 +51,17 @@ def fig1():
     evid=read(os.path.join(HERE,"evidence_table.csv"))
     # Positions are fixed for legibility; all nodes and edges are sourced from these tables.
     chemicals={"Permethrin":(1.8,8.25),"Prallethrin":(1.8,7.15),"PBO":(1.8,6.05),"Diazepam":(1.8,4.95),"Alprazolam":(1.8,3.85)}
-    enzymes={"CYP3A4":(5.8,8.0),"CYP2C19":(5.8,6.65),"POR":(5.8,5.3)}
+    enzymes={"CYP3A4":(6.2,8.0),"CYP2C19":(6.2,6.65),"POR":(6.2,5.25)}
     subunits=["GABRA1","GABRA2","GABRA3","GABRA5","GABRB2","GABRG2"]
     sub_pos={g:(12.7,7.45-i*.68) for i,g in enumerate(subunits)}
-    gaba_hub=(8.7,4.45)
+    gaba_hub=(9.8,4.15)
     events={"KE64":(2.1,1.95),"KE669":(5.9,1.95),"KE682":(9.7,1.95),"KE616":(13.5,1.95),"AO613":(17.3,1.95)}
 
     # Draw for the report's 18 cm print width: at this canvas size 9 pt remains 9 pt on paper.
-    fig,ax=plt.subplots(figsize=(7.2,4.0),constrained_layout=False)
+    fig,ax=plt.subplots(figsize=(7.4,4.1),constrained_layout=False)
     fig.subplots_adjust(left=.025,right=.985,top=.93,bottom=.075)
-    ax.set_xlim(-.2,19.5); ax.set_ylim(.2,10.1); ax.axis("off")
-    for x,y,label in [(1.8,9.18,"Compounds"),(5.8,9.18,"CYP enzymes"),(12.7,9.18,"GABA-A subunits")]:
+    ax.set_xlim(-.2,19.5); ax.set_ylim(-.5,10.1); ax.axis("off")
+    for x,y,label in [(1.8,9.18,"Compounds"),(6.2,9.18,"CYP enzymes"),(12.7,9.18,"GABA-A subunits")]:
         ax.text(x,y,label,ha="center",va="bottom",fontsize=9,color="#455769",fontweight="bold",linespacing=.95)
 
     # Direct pesticide-to-enzyme observations, taken from CTD and PubChem/ChEMBL rows.
@@ -100,7 +100,7 @@ def fig1():
     node(ax,enzymes["CYP2C19"],"CYP2C19","#DCE6F2",width=2.7,height=.62,fontsize=9,weight="bold")
     node(ax,enzymes["POR"],"POR\n(network\nneighbor)","#E9E4F4",width=2.5,height=.95,fontsize=8.5,weight="bold")
     target_count=len(set().union(*(benz_edges[c] for c in ("Diazepam","Alprazolam"))) & set(subunits))
-    node(ax,gaba_hub,f"KEGG GABR\ntarget set\n({target_count} subunits)","#B8D8D0",width=2.8,height=1.0,fontsize=8.5,weight="bold")
+    node(ax,gaba_hub,"KEGG GABR\ntarget set","#B8D8D0",width=2.8,height=1.0,fontsize=8.5,weight="bold")
     for chem in ("Diazepam","Alprazolam"):
         if benz_edges[chem].intersection(subunits):
             arrow(ax,chemicals[chem],gaba_hub,"observed",color="#287C70",rad=.04 if chem=="Diazepam" else -.04,lw=1.6)
@@ -127,17 +127,17 @@ def fig1():
     # full event wording remains in evidence_table.csv.
     event_labels={"KE64":"KE 64:\nReduced\nionotropic GABA\nreceptor Cl-\nconductance",
                   "KE669":"KE 669:\nReduced\nneuronal\nsynaptic\ninhibition",
-                  "KE682":"KE 682:\nGeneration of\namplified EPSP",
+                  "KE682":"KE 682:\nGeneration of\namplified\nEPSP",
                   "KE616":"KE 616:\nParoxysmal\ndepolarizing shift",
                   "AO613":"AO 613:\nEpileptic\nseizure"}
-    event_widths={"KE64":3.35,"KE669":2.5,"KE682":2.5,"KE616":2.8,"AO613":2.5}
+    event_widths={"KE64":3.35,"KE669":2.5,"KE682":3.0,"KE616":3.0,"AO613":2.5}
     for key,pos in events.items():
         label=event_labels[key]
         color="#F2D99B" if key.startswith("KE") else "#E8B8B8"
-        node(ax,pos,label,color,width=event_widths[key],height=2.15,fontsize=8.5,weight="bold")
-    # GABA receptor and CYP3A4 to KE64 are explicitly dashed synthesis hypotheses.
+        if key in {"KE682", "KE616"}: label=textwrap.fill(label,width=17)
+        node(ax,pos,label,color,width=event_widths[key],height=2.15,fontsize=7.8 if key in {"KE682", "KE616"} else 8.5,weight="bold")
+    # Only the GABA receptor route is retained as a dashed pathway hypothesis.
     arrow(ax,gaba_hub,events["KE64"],"inferred",color="#558459",lw=1.8,rad=-.04)
-    arrow(ax,enzymes["CYP3A4"],events["KE64"],"inferred",color="#64549B",lw=1.6,rad=-.13)
     # Local table has KER667, KER684 and KER630 but no KE669 -> KE682 relationship;
     # show that missing link as dashed and label it, rather than presenting it as observed.
     ker_by_id={r.get("record_id"):r for r in evid if r.get("source_db")=="AOP-Wiki AOP 10"}
@@ -145,8 +145,8 @@ def fig1():
     arrow(ax,events["KE669"],events["KE682"],"inferred",color="#9A6B45",arrowstyle="-|>")
     arrow(ax,events["KE682"],events["KE616"],"observed",color="#8F6C13")
     arrow(ax,events["KE616"],events["AO613"],"observed",color="#8F6C13")
-    ax.text(13.9,3.48,"Dashed KE 669 -> KE 682 is absent from supplied KER rows.",ha="center",va="center",fontsize=8.5,color="#785C43")
-    ax.text(.15,.25,"GABR → KE64 is a pathway hypothesis; KE64 is not a direct effect measurement for these compounds.",ha="left",va="center",fontsize=8.5,color="#455769")
+    ax.text(10.0,.15,"Dashed KE 669 → KE 682 is absent from supplied KER rows.",ha="center",va="center",fontsize=8.5,color="#785C43",clip_on=False)
+    ax.text(.15,-.28,"GABR → KE 64 is a pathway hypothesis; KE 64 is not a direct effect measurement for these compounds.",ha="left",va="center",fontsize=8.5,color="#455769")
     leg=[Line2D([0],[0],color="#526579",lw=2,label="Observed record / KER (solid)"),Line2D([0],[0],color="#526579",lw=2,ls="--",label="Inferred or unverified bridge (dashed)")]
     ax.legend(handles=leg,loc="upper center",frameon=False,fontsize=8.5,ncol=1,bbox_to_anchor=(.70,.92))
     fig.suptitle("Integrated insecticide–benzodiazepine evidence network",fontsize=9.5,fontweight="bold",y=.99)
@@ -177,14 +177,15 @@ def fig2():
             if match:scores.append(float(match.group(1)))
         return float(np.mean(scores)) if scores else np.nan
     gaba_means=[mean_score("MONDO_0002009"),mean_score("MONDO_0005090"),mean_score("MONDO_0005618")]
-    fig=plt.figure(figsize=(7.2,3.55))
+    fig=plt.figure(figsize=(9.2,4.15))
     gs=fig.add_gridspec(2,1,height_ratios=[3.0,.8],hspace=.42)
     ax=fig.add_subplot(gs[0])
     im=ax.imshow(np.ma.masked_invalid(vals),cmap="YlGnBu",vmin=0,vmax=.12,aspect="auto")
     ax.set_xticks(range(len(diseases)),[d[1] for d in diseases]); ax.set_yticks(range(3),genes)
-    wrapped_labels=["MDD","Schizo-\nphrenia","Anxiety\ndisorder","Epilepsy","Neurotoxicity","Focal impaired\nawareness\nseizure"]
+    wrapped_labels=["MDD\n(MONDO_0002009)","Schizo-\nphrenia\n(MONDO_0005090)","Anxiety\ndisorder\n(MONDO_0005618)","Epilepsy\n(MONDO_0005027)","Neurotoxicity\n(EFO_0011057)","Focal impaired\nawareness seizure\n(HP_0002384)"]
     ax.set_xticks(range(len(diseases)),wrapped_labels)
-    ax.tick_params(axis="x",labelsize=8.5); ax.tick_params(axis="y",labelsize=9)
+    ax.tick_params(axis="x",labelsize=7.2,pad=5); ax.tick_params(axis="y",labelsize=9)
+    ax.set_xlim(-.55,5.55)
     ax.set_title("Direct Open Targets associations for ranked metabolic enzymes",loc="left",fontsize=9.5,fontweight="bold",pad=6)
     for i in range(3):
         for j in range(len(diseases)):
@@ -211,7 +212,7 @@ def fig3():
         key=(r.get("gene"),r.get("allele"),r.get("population"))
         try: values[key]=float(r["allele_frequency_pct"]) if r.get("allele_frequency_pct") else None
         except ValueError:values[key]=None
-    fig,ax=plt.subplots(figsize=(13.5,8.2))
+    fig,ax=plt.subplots(figsize=(15.5,9.0))
     x=np.arange(len(alleles));width=.34
     colors=["#2F6B8A","#D28A44"]
     for j,pop in enumerate(pops):
@@ -219,19 +220,20 @@ def fig3():
         for i,(gene,star) in enumerate(alleles):
             v=values.get((gene,star,pop)); xpos=x[i]+dx
             if v is None:
-                ax.text(xpos,.65,"N/R (1000G)",ha="center",va="bottom",rotation=0,fontsize=10,color=colors[j],fontweight="bold")
+                ax.text(xpos,.65,"N/R (1000G)",ha="center",va="bottom",rotation=0,fontsize=13,color=colors[j],fontweight="bold")
             else:
                 ax.bar(xpos,v,width,color=colors[j],edgecolor="white",linewidth=.8,zorder=2)
-                ax.text(xpos,v+.7,f"{v:.2f}%",ha="center",va="bottom",fontsize=10,color="#172B3A",fontweight="bold")
-    ax.set_xticks(x,[f"{g}\n{a}" for g,a in alleles],fontsize=12)
-    ax.set_ylabel("Variant-allele frequency (%)",fontsize=13)
-    ax.set_title("1000 Genomes variant-allele frequency: Global vs East Asian",loc="left",fontsize=18,fontweight="bold",pad=26)
-    ax.set_ylim(0,max(35,max(v for v in values.values() if v is not None)+6))
-    ax.grid(axis="y",color="#D8E0E6",linewidth=.8,zorder=0)
+                ax.text(xpos,v+.7,f"{v:.2f}%",ha="center",va="bottom",fontsize=14,color="#172B3A",fontweight="bold")
+    ax.set_xticks(x,[f"{g}\n{a}" for g,a in alleles],fontsize=15)
+    ax.set_ylabel("Variant-allele frequency (%)",fontsize=16,labelpad=10)
+    ax.tick_params(axis="y",labelsize=13)
+    ax.set_title("1000 Genomes variant-allele frequency: Global vs East Asian",loc="left",fontsize=20,fontweight="bold",pad=26)
+    ax.set_ylim(0,max(35,max(v for v in values.values() if v is not None)+9))
+    ax.grid(axis="y",color="#D8E0E6",linewidth=1.1,zorder=0)
     ax.spines[["top","right"]].set_visible(False)
-    ax.legend(handles=[Line2D([0],[0],color=colors[0],lw=8,label="1000GENOMES:phase_3:ALL"),Line2D([0],[0],color=colors[1],lw=8,label="1000GENOMES:phase_3:EAS")],frameon=False,loc="upper right",fontsize=10)
-    fig.tight_layout(rect=(0,0,1,.90))
-    fig.savefig(os.path.join(OUT,"fig3_pgx_population_diff.png"),dpi=300,bbox_inches="tight",pad_inches=0.35)
+    ax.legend(handles=[Line2D([0],[0],color=colors[0],lw=10,label="1000GENOMES:phase_3:ALL"),Line2D([0],[0],color=colors[1],lw=10,label="1000GENOMES:phase_3:EAS")],frameon=False,loc="upper right",fontsize=13)
+    fig.tight_layout(rect=(.04,.06,.98,.92))
+    fig.savefig(os.path.join(OUT,"fig3_pgx_population_diff.png"),dpi=300,bbox_inches="tight",pad_inches=0.48)
     plt.close(fig)
 
 def main():

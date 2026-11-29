@@ -1,0 +1,395 @@
+{
+  "source_files": [
+    "experiment/pair_matrix_2x3.csv",
+    "data/pubchem_aids.csv",
+    "data/ctd_direction_audit.csv",
+    "data/expanded_db_evidence.csv",
+    "data/psychiatric_cyp_check.csv",
+    "data/psychiatric_disease_evidence.csv",
+    "data/pgx_cyp2c19_cyp3a4.csv",
+    "experiment/evidence_table.csv"
+  ],
+  "generated_on": "2026-11-29",
+  "ranked_pairs": [
+    {
+      "rank": "1 (tie)",
+      "official_rank": "1 (tie)",
+      "display_order": "PMID priority → Bioassay order (then alphabetical for display)",
+      "pesticide": "Permethrin",
+      "benzodiazepine": "Diazepam",
+      "observed_count": "2",
+      "observed_nodes": "CYP2C19;CYP3A4",
+      "inferred_count": "1",
+      "inferred_nodes": "POR",
+      "pmid_supported_nodes": "CYP2C19;CYP3A4",
+      "bioassay_supported_nodes": ""
+    },
+    {
+      "rank": "1 (tie)",
+      "official_rank": "1 (tie)",
+      "display_order": "PMID priority → Bioassay order (then alphabetical for display)",
+      "pesticide": "Prallethrin",
+      "benzodiazepine": "Diazepam",
+      "observed_count": "2",
+      "observed_nodes": "CYP2C19;CYP3A4",
+      "inferred_count": "1",
+      "inferred_nodes": "POR",
+      "pmid_supported_nodes": "",
+      "bioassay_supported_nodes": "CYP2C19;CYP3A4"
+    },
+    {
+      "rank": "3 (tie)",
+      "official_rank": "3 (tie)",
+      "display_order": "PMID priority → Bioassay order (then alphabetical for display)",
+      "pesticide": "Permethrin",
+      "benzodiazepine": "Alprazolam",
+      "observed_count": "1",
+      "observed_nodes": "CYP3A4",
+      "inferred_count": "1",
+      "inferred_nodes": "POR",
+      "pmid_supported_nodes": "CYP3A4",
+      "bioassay_supported_nodes": ""
+    },
+    {
+      "rank": "3 (tie)",
+      "official_rank": "3 (tie)",
+      "display_order": "PMID priority → Bioassay order (then alphabetical for display)",
+      "pesticide": "PBO",
+      "benzodiazepine": "Alprazolam",
+      "observed_count": "1",
+      "observed_nodes": "CYP3A4",
+      "inferred_count": "1",
+      "inferred_nodes": "POR",
+      "pmid_supported_nodes": "",
+      "bioassay_supported_nodes": "CYP3A4"
+    },
+    {
+      "rank": "3 (tie)",
+      "official_rank": "3 (tie)",
+      "display_order": "PMID priority → Bioassay order (then alphabetical for display)",
+      "pesticide": "PBO",
+      "benzodiazepine": "Diazepam",
+      "observed_count": "1",
+      "observed_nodes": "CYP3A4",
+      "inferred_count": "2",
+      "inferred_nodes": "CYP2C19;POR",
+      "pmid_supported_nodes": "",
+      "bioassay_supported_nodes": "CYP3A4"
+    },
+    {
+      "rank": "3 (tie)",
+      "official_rank": "3 (tie)",
+      "display_order": "PMID priority → Bioassay order (then alphabetical for display)",
+      "pesticide": "Prallethrin",
+      "benzodiazepine": "Alprazolam",
+      "observed_count": "1",
+      "observed_nodes": "CYP3A4",
+      "inferred_count": "1",
+      "inferred_nodes": "POR",
+      "pmid_supported_nodes": "",
+      "bioassay_supported_nodes": "CYP3A4"
+    }
+  ],
+  "pubchem": {
+    "aid_ids": [
+      "1671197",
+      "1671201",
+      "2283680",
+      "2283689",
+      "2283698",
+      "2284096",
+      "2284395"
+    ],
+    "aid_count": 7,
+    "antagonist_aid_count": 4,
+    "antagonist_value_uM_range": [
+      4.9922,
+      8.8776
+    ],
+    "cld_aid_count": 3,
+    "cld_value_uM_range": [
+      2.84101,
+      14.0582
+    ],
+    "verification_date": "2026-11-28"
+  },
+  "chembl_local_archive": [
+    {
+      "compound": "Prallethrin",
+      "status": "timeout: The read operation timed out",
+      "retrieval_date": "2026-11-27"
+    },
+    {
+      "compound": "Prallethrin",
+      "status": "skipped_after_host_failure: timeout: The read operation timed out",
+      "retrieval_date": "2026-11-27"
+    },
+    {
+      "compound": "Permethrin",
+      "status": "skipped_after_host_failure: timeout: The read operation timed out",
+      "retrieval_date": "2026-11-27"
+    },
+    {
+      "compound": "Permethrin",
+      "status": "skipped_after_host_failure: timeout: The read operation timed out",
+      "retrieval_date": "2026-11-27"
+    },
+    {
+      "compound": "PBO",
+      "status": "skipped_after_host_failure: timeout: The read operation timed out",
+      "retrieval_date": "2026-11-27"
+    },
+    {
+      "compound": "PBO",
+      "status": "skipped_after_host_failure: timeout: The read operation timed out",
+      "retrieval_date": "2026-11-27"
+    },
+    {
+      "compound": "Alprazolam",
+      "status": "skipped_after_host_failure: timeout: The read operation timed out",
+      "retrieval_date": "2026-11-27"
+    },
+    {
+      "compound": "Alprazolam",
+      "status": "skipped_after_host_failure: timeout: The read operation timed out",
+      "retrieval_date": "2026-11-27"
+    },
+    {
+      "compound": "Diazepam",
+      "status": "skipped_after_host_failure: timeout: The read operation timed out",
+      "retrieval_date": "2026-11-27"
+    },
+    {
+      "compound": "Diazepam",
+      "status": "skipped_after_host_failure: timeout: The read operation timed out",
+      "retrieval_date": "2026-11-27"
+    },
+    {
+      "compound": "PBO",
+      "status": "observed_archived_source",
+      "retrieval_date": "2026-11-27"
+    },
+    {
+      "compound": "PBO",
+      "status": "observed_archived_source",
+      "retrieval_date": "2026-11-27"
+    },
+    {
+      "compound": "PBO",
+      "status": "observed_archived_source",
+      "retrieval_date": "2026-11-27"
+    },
+    {
+      "compound": "PBO",
+      "status": "observed_archived_source",
+      "retrieval_date": "2026-11-27"
+    }
+  ],
+  "pmid_24548679": {
+    "summary": "PBOH and 3,4 PBOH were the only metabolites detected; experiments with recombinant CYP2C19 and CYP3A4 implicated CYP-catalyzed stereoselective permethrin cleavage followed by 4-hydroxylation to 3,4' PBOH.",
+    "short_quote": "Coincubation with the CYP inhibitor ketoconazole and time course experiments with liver microsomes and recombinant CYP2C19 and CYP3A4 indicated CYP-catalyzed stereoselective cleavage of the ester followed by 4-hydroxylation to 3,4' PBOH.",
+    "result_sentence": "Coincubation with the CYP inhibitor ketoconazole and time course experiments with liver microsomes and recombinant CYP2C19 and CYP3A4 indicated CYP-catalyzed stereoselective cleavage of the ester followed by 4-hydroxylation to 3,4' PBOH.",
+    "verified_date": "2026-11-28"
+  },
+  "open_targets": {
+    "gaba_a_pair_count": 18,
+    "gaba_a_means_by_disease_id": {
+      "MONDO_0002009": {
+        "mean": 0.6191948007605942,
+        "n": 6
+      },
+      "MONDO_0005090": {
+        "mean": 0.2882748052164769,
+        "n": 6
+      },
+      "MONDO_0005618": {
+        "mean": 0.6120806465633809,
+        "n": 6
+      }
+    },
+    "gaba_a_six_gene_means": {
+      "MDD": {
+        "mean": 0.61919,
+        "n": 6
+      },
+      "Schizophrenia": {
+        "mean": 0.28827,
+        "n": 6
+      },
+      "Anxiety disorder": {
+        "mean": 0.61208,
+        "n": 6
+      }
+    },
+    "clinical_precedence_range": [
+      0.4281268207346839,
+      0.44204843599999,
+      0.9949931199975268,
+      0.9950030883613342,
+      0.9950289721179636,
+      0.9967790039020551,
+      0.9967870033439314,
+      0.9968200695272107,
+      0.9968380941103158
+    ],
+    "cyp_por_returned_row_count": 46,
+    "target_associated_disease_list_sizes": {
+      "CYP3A4": "802",
+      "CYP2C19": "536",
+      "POR": "540"
+    }
+  },
+  "ensembl_1000genomes": [
+    {
+      "gene": "CYP2C19",
+      "allele": "*2",
+      "variant": "rs4244285",
+      "population": "1000GENOMES:phase_3:ALL",
+      "frequency_pct": "22.144569"
+    },
+    {
+      "gene": "CYP2C19",
+      "allele": "*2",
+      "variant": "rs4244285",
+      "population": "1000GENOMES:phase_3:EAS",
+      "frequency_pct": "31.25"
+    },
+    {
+      "gene": "CYP2C19",
+      "allele": "*3",
+      "variant": "rs4986893",
+      "population": "1000GENOMES:phase_3:ALL",
+      "frequency_pct": "1.4177316"
+    },
+    {
+      "gene": "CYP2C19",
+      "allele": "*3",
+      "variant": "rs4986893",
+      "population": "1000GENOMES:phase_3:EAS",
+      "frequency_pct": "5.5555556"
+    },
+    {
+      "gene": "CYP2C19",
+      "allele": "*17",
+      "variant": "rs12248560",
+      "population": "1000GENOMES:phase_3:ALL",
+      "frequency_pct": "15.315495"
+    },
+    {
+      "gene": "CYP2C19",
+      "allele": "*17",
+      "variant": "rs12248560",
+      "population": "1000GENOMES:phase_3:EAS",
+      "frequency_pct": "1.4880952"
+    },
+    {
+      "gene": "CYP3A4",
+      "allele": "*22",
+      "variant": "rs35599367",
+      "population": "1000GENOMES:phase_3:ALL",
+      "frequency_pct": "1.4976038"
+    },
+    {
+      "gene": "CYP3A4",
+      "allele": "*22",
+      "variant": "rs35599367",
+      "population": "1000GENOMES:phase_3:EAS",
+      "frequency_pct": ""
+    }
+  ],
+  "aop_wiki": {
+    "record_ids": [
+      "KER 630",
+      "KER 667",
+      "KER 684"
+    ],
+    "node_ids": [
+      "AO 613: Occurrence, epileptic seizure",
+      "KE 616: Occurrence, a paroxysmal depolarizing shift",
+      "KE 64: Reduction, ionotropic GABA receptor chloride channel conductance",
+      "KE 669: Reduction, neuronal synaptic inhibition",
+      "KE 682: Generation, amplified excitatory postsynaptic potential (EPSP)"
+    ],
+    "rows": [
+      {
+        "source_db": "AOP-Wiki AOP 10",
+        "record_id": "KER 667",
+        "source_node": "KE 64: Reduction, ionotropic GABA receptor chloride channel conductance",
+        "source_id": "https://aopwiki.org/events/64",
+        "relation": "key_event_relationship",
+        "target_node": "KE 669: Reduction, neuronal synaptic inhibition",
+        "target_id": "https://aopwiki.org/events/669",
+        "species": "Homo sapiens; cellular/neuron/brain context",
+        "condition_or_scope": "AOP 10; adjacent key events",
+        "value_unit_or_status": "Evidence: High",
+        "link_type": "observed",
+        "reference_or_date": "AOP-Wiki AOP 10 / KER 667 (Gong & Perkins; checked 2026-11-22/2026-11-23)"
+      },
+      {
+        "source_db": "AOP-Wiki AOP 10",
+        "record_id": "KER 684",
+        "source_node": "KE 682: Generation, amplified excitatory postsynaptic potential (EPSP)",
+        "source_id": "https://aopwiki.org/events/682",
+        "relation": "key_event_relationship",
+        "target_node": "KE 616: Occurrence, a paroxysmal depolarizing shift",
+        "target_id": "https://aopwiki.org/events/616",
+        "species": "Homo sapiens; brain/neuron context",
+        "condition_or_scope": "AOP 10; adjacent key events",
+        "value_unit_or_status": "Evidence: Moderate",
+        "link_type": "observed",
+        "reference_or_date": "AOP-Wiki AOP 10 / KER 684 (Gong & Perkins; checked 2026-11-22/2026-11-23)"
+      },
+      {
+        "source_db": "AOP-Wiki AOP 10",
+        "record_id": "KER 630",
+        "source_node": "KE 616: Occurrence, a paroxysmal depolarizing shift",
+        "source_id": "https://aopwiki.org/events/616",
+        "relation": "key_event_relationship",
+        "target_node": "AO 613: Occurrence, epileptic seizure",
+        "target_id": "https://aopwiki.org/events/613",
+        "species": "Homo sapiens; adult brain / individual",
+        "condition_or_scope": "AOP 10; adjacent key events",
+        "value_unit_or_status": "Evidence: High",
+        "link_type": "observed",
+        "reference_or_date": "AOP-Wiki AOP 10 / KER 630 (Gong & Perkins; checked 2026-11-22/2026-11-23)"
+      }
+    ]
+  },
+  "clinicaltrials_gov": [
+    {
+      "source_db": "ClinicalTrials.gov",
+      "record_id": "NCT02288637",
+      "source_node": "Piperonyl butoxide (PBO)",
+      "source_id": "Intervention:PBO",
+      "relation": "registered_trial_endpoint",
+      "target_node": "Malaria prevalence / EIR",
+      "target_id": "NCT02288637",
+      "species": "Homo sapiens (children 6m-14y)",
+      "condition_or_scope": "Randomized 2x2 factorial LLIN/IRS trial (n=3,840, Completed)",
+      "value_unit_or_status": "hasResults=false; 12 PBO trials (11 malaria, 1 lice); NOT neurotoxicity",
+      "link_type": "observed_gap",
+      "reference_or_date": "clinicaltrials.gov (checked 2026-11-06)"
+    }
+  ],
+  "uniprot_batch_check": {
+    "url": "https://rest.uniprot.org/uniprotkb/accessions?accessions=P08684,P33261,P10510,P14867,P47869,P34903,P31644,P47870,P18507",
+    "timeout_seconds": 15,
+    "http_status": 200,
+    "ok": true,
+    "checked_on": "2026-11-29",
+    "response_bytes": 844211,
+    "verified_by": "one successful direct HTTP request",
+    "rerun_note": "Network unavailable on this run; preserved prior successful HTTP check."
+  },
+  "uniprot_accessions_in_expanded_evidence": [
+    "P08684",
+    "P10510",
+    "P14867",
+    "P18507",
+    "P31644",
+    "P33261",
+    "P34903",
+    "P47869",
+    "P47870"
+  ]
+}
