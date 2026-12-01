@@ -1,31 +1,35 @@
 # Data Mining Final Project
 
-Evidence-bounded assessment of three insecticides (Permethrin, Prallethrin, PBO) and two INCB Schedule IV benzodiazepines (Diazepam, Alprazolam), integrating shared metabolism, GABA-A target evidence, AOP 10 / AO 613 context, psychiatric associations, and pharmacogenomic population frequencies.
+Evidence-bounded assessment of three insecticides (Permethrin, Prallethrin, and piperonyl butoxide [PBO]) and two benzodiazepines (Diazepam and Alprazolam). The retained evidence covers shared metabolism, GABA-A target records, AOP 10 / AO 613 context, psychiatric associations, and pharmacogenomic population frequencies.
 
 ## Repository Structure
-- `data/`: Retained database extracts and provenance boundary (`SOURCE_PROVENANCE.md`).
-- `experiment/`: Unified evidence table (`evidence_table.csv`), ranked pair matrix (`pair_matrix_2x3.csv`), gene overlap summary (`gene_overlap_summary.csv`), and reproducible analysis/figure scripts.
-- `skill/evidence-report/SKILL.md` (mirrored in `.agents/skills/evidence-report/SKILL.md`): Reproducible report-writing and verification skill.
-- `report/`: Final English report source (`Final_Report.md`) and generated PDF / DOCX.
 
-## Reproducing the Ranked Matrix and Figures
+- `data/`: Retained database extracts, source audits, and provenance boundary (`SOURCE_PROVENANCE.md`).
+- `experiment/`: Evidence table and derived pair matrix, gene-overlap summary, report facts, analysis scripts, and figure files.
+- `skill/evidence-report/SKILL.md`: Instructions for auditing retained evidence and preparing the English report.
+- `report/`: Final English report source (`Final_Report.md`), report builder, and its PDF/DOCX renderings.
 
-The pair matrix classifies observed evidence as curated database/verified bioassay records or peer-reviewed records with a verified PMID, and keeps inferred links separate. The three current report figures are: an integrated observed/inferred network plus 3×2 observed shared-node matrix, Open Targets psychiatric association scores for six GABA-A subunits, and Ensembl 1000 Genomes Global vs EAS variant frequencies (including N/R for CYP3A4*22 EAS).
+## Reproducing the Evidence Summaries and Figures
+
+Install the Python dependencies listed in `requirements.txt`, then run the scripts from the repository root:
 
 ```bash
 pip install -r requirements.txt
 python3 experiment/build_ranked_matrix.py
+python3 experiment/build_report_facts.py
 python3 experiment/build_evidence_figures.py
 ```
 
-Outputs: `experiment/pair_matrix_2x3.csv`, `experiment/gene_overlap_summary.csv`, `experiment/fig1_integrated_network.png`, `experiment/fig2_neuro_psych_overlap.png`, and `experiment/fig3_pgx_population_diff.png`. Figure generation uses Matplotlib; run with an environment that has Matplotlib and NumPy installed.
+`build_ranked_matrix.py` reads retained evidence from `data/` and `experiment/evidence_table.csv`. It writes `experiment/pair_matrix_2x3.csv` and `experiment/gene_overlap_summary.csv`. Observed evidence is ranked separately from inferred links; PMID and bioassay support are retained as separate fields.
 
-## Building the Report
+`build_report_facts.py` aggregates the ranked matrix and retained CSVs into `experiment/report_facts.json`. It also checks the recorded UniProt accession batch; if the request cannot reach UniProt, a previously successful check is preserved when available.
 
-After generating the three figures, build the PDF and editable DOCX from the unchanged Markdown source:
+`build_evidence_figures.py` writes `experiment/fig1_integrated_network.png`, `experiment/fig2_neuro_psych_overlap.png`, and `experiment/fig3_pgx_population_diff.png` using the retained CSVs. Figure 1 shows observed compound, target, and AOP records with solid edges and inferred links with dashed edges. The KEGG GABR target-set → KE 64 path is a hypothesis, and the supplied KER records do not include continuity from KE 669 to KE 682. Figure 2 combines a direct Open Targets association heatmap for CYP3A4, CYP2C19, and POR with one bottom summary row of six-gene GABA-A mean scores for MDD, Schizophrenia, and Anxiety disorder; `N/R` means not returned. Figure 3 compares 1000 Genomes ALL and EAS frequencies for the retained CYP2C19 and CYP3A4 star alleles, showing `N/R (1000G)` where frequency was not returned.
+
+## Building the Report Renderings
+
+`report/build_report.py` reads `report/Final_Report.md` and writes `report/Final_Report.pdf` and `report/Final_Report.docx`:
 
 ```bash
 python3 report/build_report.py
 ```
-
-The script reads `report/Final_Report.md` and writes `report/Final_Report.pdf` and `report/Final_Report.docx`.
