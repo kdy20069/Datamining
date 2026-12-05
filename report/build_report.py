@@ -42,9 +42,10 @@ ALT_FIGURE_RE = re.compile(r"Figure\s+(\d+)\.\s*(.*)")
 
 
 def parse_blocks(text: str):
-    """Yield (kind, payload) records from the small Markdown subset in this report."""
+    """Yield (kind, payload) records, suppressing repeated numbered section headings."""
     lines = text.splitlines()
     i = 0
+    seen_sections = set()
     while i < len(lines):
         line = lines[i].strip()
         if not line:
@@ -82,7 +83,15 @@ def parse_blocks(text: str):
             continue
         if line.startswith("#"):
             level = len(line) - len(line.lstrip("#"))
-            yield "heading", (level, line[level:].strip())
+            heading_text = line[level:].strip()
+            section_match = re.match(r"^([1-6])\.\s+", heading_text) if level == 2 else None
+            if section_match:
+                section_number = section_match.group(1)
+                if section_number in seen_sections:
+                    i += 1
+                    continue
+                seen_sections.add(section_number)
+            yield "heading", (level, heading_text)
             i += 1
             continue
         if line.startswith("---"):
@@ -267,6 +276,8 @@ def make_pdf(blocks):
             usable = A4[0] - 2 * 15 * mm
             ncols = max(map(len, payload))
             widths = [usable / ncols] * ncols
+            if ncols == 4 and payload and payload[0] == ["Attempt", "Result", "What we learned", "Improvement (status)"]:
+                widths = [usable * .19, usable * .24, usable * .27, usable * .30]
             table = PDFTable(data, colWidths=widths, repeatRows=1, hAlign="LEFT")
             table.setStyle(TableStyle([
                 ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e8eef3")),

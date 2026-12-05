@@ -9,7 +9,7 @@
     "data/pgx_cyp2c19_cyp3a4.csv",
     "experiment/evidence_table.csv"
   ],
-  "generated_on": "2026-11-29",
+  "generated_on": "2026-12-05",
   "ranked_pairs": [
     {
       "rank": "1 (tie)",
@@ -199,7 +199,7 @@
         "n": 6
       },
       "MONDO_0005090": {
-        "mean": 0.2882748052164769,
+        "mean": 0.28827480521647697,
         "n": 6
       },
       "MONDO_0005618": {
@@ -301,6 +301,7 @@
     "record_ids": [
       "KER 630",
       "KER 667",
+      "KER 683",
       "KER 684"
     ],
     "node_ids": [
@@ -352,8 +353,34 @@
         "value_unit_or_status": "Evidence: High",
         "link_type": "observed",
         "reference_or_date": "AOP-Wiki AOP 10 / KER 630 (Gong & Perkins; checked 2026-11-22/2026-11-23)"
+      },
+      {
+        "source_db": "AOP-Wiki AOP 10",
+        "record_id": "KER 683",
+        "source_node": "KE 669: Reduction, neuronal synaptic inhibition",
+        "source_id": "https://aopwiki.org/events/669",
+        "relation": "key_event_relationship",
+        "target_node": "KE 682: Generation, amplified excitatory postsynaptic potential (EPSP)",
+        "target_id": "https://aopwiki.org/events/682",
+        "species": "Homo sapiens; rat; neuronal synaptic context",
+        "condition_or_scope": "AOP 10; adjacent key events",
+        "value_unit_or_status": "Evidence: High",
+        "link_type": "observed",
+        "reference_or_date": "AOP-Wiki relationship 683 (Gong & Perkins; directly checked 2026-12-05): https://aopwiki.org/relationships/683"
       }
     ]
+  },
+  "kegg_drug": {
+    "retained_row_count": 5,
+    "compounds": [
+      "Alprazolam",
+      "Diazepam"
+    ],
+    "drug_ids": [
+      "D00225",
+      "D00293"
+    ],
+    "meaning": "Retained observed rows are gene-target/metabolism associations; multiple rows can belong to one compound."
   },
   "clinicaltrials_gov": [
     {

@@ -138,14 +138,13 @@ def fig1():
         node(ax,pos,label,color,width=event_widths[key],height=2.15,fontsize=7.8 if key in {"KE682", "KE616"} else 8.5,weight="bold")
     # Only the GABA receptor route is retained as a dashed pathway hypothesis.
     arrow(ax,gaba_hub,events["KE64"],"inferred",color="#558459",lw=1.8,rad=-.04)
-    # Local table has KER667, KER684 and KER630 but no KE669 -> KE682 relationship;
-    # show that missing link as dashed and label it, rather than presenting it as observed.
+    # Draw supplied AOP-Wiki KERs as observed and only unsupplied bridges as inferred.
     ker_by_id={r.get("record_id"):r for r in evid if r.get("source_db")=="AOP-Wiki AOP 10"}
     arrow(ax,events["KE64"],events["KE669"],"observed",color="#8F6C13")
-    arrow(ax,events["KE669"],events["KE682"],"inferred",color="#9A6B45",arrowstyle="-|>")
+    ker683=ker_by_id.get("KER 683")
+    arrow(ax,events["KE669"],events["KE682"],"observed" if ker683 else "inferred",color="#8F6C13" if ker683 else "#9A6B45",arrowstyle="-|>")
     arrow(ax,events["KE682"],events["KE616"],"observed",color="#8F6C13")
     arrow(ax,events["KE616"],events["AO613"],"observed",color="#8F6C13")
-    ax.text(10.0,.15,"Dashed KE 669 → KE 682 is absent from supplied KER rows.",ha="center",va="center",fontsize=8.5,color="#785C43",clip_on=False)
     ax.text(.15,-.28,"GABR → KE 64 is a pathway hypothesis; KE 64 is not a direct effect measurement for these compounds.",ha="left",va="center",fontsize=8.5,color="#455769")
     leg=[Line2D([0],[0],color="#526579",lw=2,label="Observed record / KER (solid)"),Line2D([0],[0],color="#526579",lw=2,ls="--",label="Inferred or unverified bridge (dashed)")]
     ax.legend(handles=leg,loc="upper center",frameon=False,fontsize=8.5,ncol=1,bbox_to_anchor=(.70,.92))
