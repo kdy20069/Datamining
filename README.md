@@ -28,6 +28,8 @@ python3 experiment/build_evidence_figures.py
 
 ## Building the Report Renderings
 
+For report reproduction, use OpenCode 1.18.31 with model `upstage/solar-pro4`, context limit `524288`, output limit `131072`, and reasoning effort `max`.
+
 `report/build_report.py` reads `report/Final_Report.md` and writes `report/Final_Report.pdf` and `report/Final_Report.docx`:
 
 ```bash

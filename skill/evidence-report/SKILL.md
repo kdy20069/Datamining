@@ -5,6 +5,15 @@ description: Audit retained evidence and write a concise, reproducible English f
 
 # Evidence Report Skill
 
+## Recommended Execution Settings
+
+The following settings were validated with OpenCode 1.18.31:
+
+- Model: `upstage/solar-pro4`
+- Context limit: `524288`
+- Output limit: `131072`
+- Reasoning effort: `max`
+
 Write or revise `report/Final_Report.md` only when explicitly requested. Never scan `experiment/lihc_tcga_pan_can_atlas_2018/`. Read `experiment/report_facts.json` and the retained CSVs under `data/` and `experiment/` for every count, score, identifier, range, and source date; never hardcode report facts in this skill. Generate the report date at run time, while preserving each database's retrieval or verification date from `report_facts.json` or its source record. Missing results are `N/R`; do not infer values. Do not create PDF/DOCX unless requested. Never copy instructional wording, parenthetical directions, or meta language from this skill into the report.
 
 ## Report structure
@@ -47,7 +56,7 @@ Include `Table 3. Attempts, mistakes and improvements.` with exactly four column
 
 Use `../experiment/fig1_integrated_network.png`, `../experiment/fig2_neuro_psych_overlap.png`, and `../experiment/fig3_pgx_population_diff.png`, each near its first interpretation. Give each a separate one- or two-sentence caption immediately below the image, starting `**Figure N.**`; Figure 3 caption is one sentence. Figure 2 caption defines `N/R = not returned`. Never repeat filenames in captions. Use readable full-width figures. Table 3 is required in Section 6.
 
-Reproducibility Metadata is a two-column `Field` / `Value` table with exactly six rows: coding environment/agent, model, run-time report date, ranking script, figure script, and the verbatim report prompt. Do not invent unavailable metadata.
+Reproducibility Metadata is a two-column `Field` / `Value` table with exactly eight rows: coding environment/agent, model, context / output limit (`524288 / 131072`), reasoning effort (`max`), run-time report date, ranking script, figure script, and the verbatim report prompt. Do not invent unavailable metadata.
 
 **Metadata privacy and fixed values:** Never put personal absolute paths such as `/Users/...` or usernames anywhere in the report, including Reproducibility Metadata. Set `Coding environment / agent` to exactly `OpenCode`. Set `Ranking script` to exactly `experiment/build_ranked_matrix.py`; never use `experiment/pair_matrix_2x3.csv` as that value.
 
