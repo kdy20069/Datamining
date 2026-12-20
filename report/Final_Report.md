@@ -1,44 +1,50 @@
 # Evidence-Bounded Integrated Audit of a Candidate Insecticide–Benzodiazepine Combination
 
-**Run date:** 2026-12-17
+**Run date:** 2026-12-21
 
-Among the six insecticide–benzodiazepine pairs screened, Permethrin × Diazepam and Prallethrin × Diazepam share the top rank with two observed shared nodes each, supported respectively by PMID 24548679 (CTD direction-verified) and PubChem bioassay evidence. Mixed-exposure effects between these compounds cannot be classified from the retained evidence.
+Among the six insecticide–benzodiazepine pairs evaluated, Permethrin × Diazepam and Prallethrin × Diazepam share the top rank with two observed shared nodes, supported respectively by PMID and bioassay evidence. Mixed-exposure effects cannot be classified.
 
 ## 1. Study Scope and Databases
 
-The five compounds are three insecticide/synergist compounds (Permethrin, Prallethrin, and piperonyl butoxide [PBO]) and two benzodiazepines (Alprazolam and Diazepam). Table 1 lists all 13 databases or sources used in this audit with their evidence scope, retained record counts, and source dates.
+This audit examines five compounds: three insecticide or synergist compounds—Permethrin, Prallethrin, and piperonyl butoxide (PBO)—and two benzodiazepines—Diazepam and Alprazolam. Table 1 summarizes the 13 databases and sources consulted.
 
-**Table 1. Databases / sources and retained records.**
+**Table 1. Databases / sources consulted.**
 
 | Database / Source | Evidence Scope | Retained Records | Date |
 |---|---|---|---|
-| CTD | Chemical–gene interactions (Permethrin CYP2C19, CYP3A4) | 2 rows (direction-audited) | Query unrecorded; PMID verified 2026-11-28 |
-| PubMed | PMID 24548679 (permethrin biotransformation) | 1 PMID | 2026-11-28 (efetch retrieval) |
-| PubChem | Seven Prallethrin bioassay AIDs (CYP2C19, CYP3A4) | 7 AIDs | Verified 2026-11-28 |
-| ChEMBL | Local activity extracts for all five compounds × CYP3A4/CYP2C19 | Undated local extract; live lookup timed out 2026-11-27 | 2026-11-27 |
-| UniProt | Nine reviewed human target accessions (CYP3A4 P08684, CYP2C19 P33261, POR P10510, GABRA1 P14867, GABRA2 P47869, GABRA3 P34903, GABRA5 P31644, GABRB2 P47870, GABRG2 P18507) | 9 accessions | 2026-11-29 |
-| Ensembl / 1000 Genomes | Variant allele frequencies for CYP2C19 and CYP3A4 star alleles | 8 rows | 2026-11-27 |
-| Open Targets | 18 GABA-A gene–disease pairs across MDD, Schizophrenia, Anxiety disorder; 46 CYP/POR direct-target rows | 18 GABA-A pairs + 46 CYP/POR rows | 2026-11-27 |
-| KEGG Drug | Diazepam D00293 and Alprazolam D00225 TARGET and METABOLISM fields | 5 retained observed rows (associations, not compounds) | 2026-11-27 |
-| INCB | Green List 36th edition (2025), Schedule IV psychotropic control | 2 controlled entries (Alprazolam PA 004, Diazepam PD 006) | Checked 2026-11-23 |
-| ClinicalTrials.gov | PBO-registered intervention trials | 1 worked example (NCT02288637) | Checked 2026-11-06 |
-| GEO | GSE208338 MDD vs control postmortem DLPFC expression | 0 data rows (header only) | Checked 2026-11-23 |
-| STRING | CYP3A4–POR functional association | 1 interaction record | Checked 2026-11-06 |
-| AOP-Wiki | AOP 10 key events, AO, and KERs | 5 node IDs + 4 KER IDs | Checked 2026-11-22/2026-11-23/2026-12-05 |
+| CTD | Permethrin CYP2C19/CYP3A4 metabolism direction | 2 rows (PMID 24548679) | Local extract (original query date unrecorded); verified 2026-11-28 |
+| PubMed | PMID 24548679 abstract retrieval | 1 PMID | 2026-11-28 |
+| PubChem | Prallethrin bioassay AIDs for CYP2C19/CYP3A4 | 7 AIDs (4 antagonist, 3 CLD) | Verified 2026-11-28 |
+| ChEMBL | Archived PBO CYP3A4 activities; live query timeouts for all 5 compounds | 4 archived PBO rows; 10 timeout/skipped rows | Local extract; live lookup timeout 2026-11-27 |
+| UniProt | Human reviewed entries for CYP3A4, CYP2C19, POR, and 6 GABA-A subunits | 9 accessions (no duplicates) | Verified 2026-11-29 |
+| Ensembl/1000 Genomes | CYP2C19 and CYP3A4 variant allele frequencies | 8 variant-pop records | 2026-11-27 |
+| Open Targets | Psychiatric disease association scores for CYP3A4, CYP2C19, POR, and 6 GABA-A subunits | 46 CYP/POR rows; 18 GABA-A pair rows | 2026-11-27 |
+| KEGG Drug | Diazepam (D00293) and Alprazolam (D00225) metabolism and target fields | 5 observed rows | 2026-11-27 |
+| INCB | Schedule IV psychotropic control list | 2 compounds (Alprazolam, Diazepam) | 2026-11-23 |
+| ClinicalTrials.gov | PBO trial registry (malaria, not neurotoxicity) | 1 trial (NCT02288637) | Checked 2026-11-06 |
+| GEO | GSE208338 MDD vs control DEG panel | 0 data rows (header-only) | 2026-11-27 |
+| STRING | CYP3A4–POR functional association | 1 edge (combined score 0.979) | Checked 2026-11-06 |
+| AOP-Wiki | AOP 10 key events, adverse outcomes, and KERs | 4 KERs; 5 node IDs | Checked 2026-11-22/2026-11-23; KER 683 checked 2026-12-05 |
 
-PubChem retained seven AIDs for Prallethrin: 1671197 and 2284395 (CYP2C19, reporter antagonist, potency and AC50 endpoints, 4.99 and 5.29 µM, Active) and 1671201, 2284096 (CYP3A4, reporter antagonist, 8.88 and 7.60 µM, Active) and 2283680, 2283689, 2283698 (CYP3A4, CLD gene-expression AC50 at 6 h, 24 h, and 48 h; 2.84, 4.64, and 14.06 µM, Active). The four antagonist-type AIDs span 4.99–8.88 µM; the three CLD gene-expression AIDs span 2.84–14.06 µM and record an expression change with direction unrecorded. All seven AIDs were verified on 2026-11-28 through PubChem PUG-REST assay summary and concise-result endpoints for CID 9839306; assay species is recorded as Unknown.
+PubChem retained seven AIDs for Prallethrin targeting CYP2C19 or CYP3A4. Four are reporter antagonist assays (AID 1671197, 2284395 for CYP2C19; AID 1671201, 2284096 for CYP3A4) with potency or AC50 values ranging from 4.9922 µM to 8.8776 µM (antagonist range). Three are CellzDirect (CLD) gene-expression assays at 6 h, 24 h, and 48 h (AID 2283680, 2283689, 2283698) with AC50 values from 2.84101 µM to 14.0582 µM; CLD records expression change without direction annotation. All PubChem data were verified on 2026-11-28.
 
-The CTD direction audit of PMID 24548679 (Reference 2) confirmed that CYP2C19 and CYP3A4 increase permethrin metabolism, meaning a metabolic enzyme/substrate relationship, not enzyme induction or inhibition. The study reported CYP-catalyzed stereoselective permethrin cleavage followed by 4-hydroxylation to 3,4' PBOH (Reference 2).
+PMID 24548679 reports that PBOH and 3,4 PBOH were the only metabolites detected, and that coincubation with the CYP inhibitor ketoconazole and time-course experiments with liver microsomes and recombinant CYP2C19 and CYP3A4 indicated CYP-catalyzed stereoselective cleavage of the ester followed by 4-hydroxylation to 3,4' PBOH. CTD direction is recorded as enzyme increases permethrin metabolism—a substrate-metabolism relationship, not enzyme induction or inhibition—and was verified against the PMID on 2026-11-28.
+
+KEGG Drug retained five observed rows covering Diazepam (D00293) and Alprazolam (D00225). The METABOLISM field for D00293 lists CYP2C19 and CYP3A4; the TARGET field lists the GABR subunit set (HSA:2554–2568, 55879). Rows are gene-target or metabolism associations, not compound counts.
+
+ChEMBL is an undated local extract with a live lookup timeout date of 2026-11-27. Four archived PBO CYP3A4 activities are retained (two 501.2 nM Potency records with mixed Active/Not Active calls, two 3000 nM IC50 records). Live ChEMBL queries for all five compounds timed out on 2026-11-27 and were skipped after host failure.
+
+Open Targets returned 46 CYP/POR association rows and 18 GABA-A pair rows. Target-associated disease list counts are CYP3A4: 802, CYP2C19: 536, POR: 540; these are returned-result counts, not evidence of no association for absences. AOP-Wiki retained KE 64 (Reduction, ionotropic GABA receptor chloride channel conductance), KE 669 (Reduction, neuronal synaptic inhibition), KE 682 (Generation, amplified EPSP), KE 616 (Occurrence, a paroxysmal depolarizing shift), AO 613 (Occurrence, epileptic seizure), and KERs 630, 667, 683, 684.
 
 ## 2. Evidence Integration and Ranked Pair Matrix
 
-**Linking method.** Compound name / PubChem CID / KEGG Drug ID → enzyme or gene symbol / UniProt accession / HSA ID → Open Targets MONDO / EFO / HP disease ID and AOP-Wiki Event / KER ID. `Observed` denotes a direct record in a source database or evidence table; `Inferred` denotes a cross-dataset association (e.g., STRING network neighbor or analyst hypothesis) that does not constitute a direct compound–target observation.
+The linking method traverses compound name/PubChem CID/KEGG Drug ID → enzyme or gene symbol/UniProt/HSA ID → Open Targets MONDO/EFO/HP and AOP-Wiki Event/KER ID. **Observed** denotes an explicit curated database record, bioassay result, or peer-reviewed PMID record connecting a compound to a target. **Inferred** denotes a relationship explicitly labeled inferred in the evidence table or an indirect STRING network-neighbor extension.
 
-**Hypothesis (a) — CYP2C19/CYP3A4 substrate competition (Permethrin × Diazepam, rank 1 [tie]).** The proposed mechanism is CYP2C19/CYP3A4 substrate competition: Permethrin is a substrate of both CYP2C19 and CYP3A4 (CTD direction audit, PMID 24548679, Reference 2), and both enzymes are listed in the KEGG Drug METABOLISM field for Diazepam D00293. Shared observed nodes are CYP2C19 and CYP3A4, supported by PMID 24548679. The inferred shared node POR arises from the STRING CYP3A4–POR functional association (combined score 0.979) and is not a direct Permethrin or Diazepam–POR observation. This pair is PubMed-supported only; no bioassay-supported node applies.
+Hypothesis (a) proposes CYP2C19/CYP3A4 substrate competition for Permethrin × Diazepam, supported by PMID 24548679 (CTD direction: CYP2C19 and CYP3A4 increase permethrin metabolism) and KEGG Drug D00293 listing both enzymes in diazepam metabolism. Hypothesis (b) proposes possible diazepam metabolism inhibition by Prallethrin, supported by four antagonist-type PubChem AIDs with activity ranging from 4.9922 µM to 8.8776 µM, together with KEGG Drug's diazepam metabolism listing of CYP2C19 and CYP3A4.
 
-**Hypothesis (b) — possible diazepam metabolism inhibition by Prallethrin (Prallethrin × Diazepam, rank 1 [tie]).** The proposed mechanism is diazepam metabolism inhibition based on the four antagonist-type PubChem AIDs within the scope of the retained evidence, which record CYP3A4 and CYP2C19 antagonist activity in the 4.99–8.88 µM range, plus KEGG Drug's listing of both CYP2C19 and CYP3A4 in the Diazepam D00293 METABOLISM field. The three CLD gene-expression AIDs (AIDs 2283680, 2283689, 2283698) record CYP3A4 expression change with direction unannotated rather than inhibition; if induction rather than inhibition occurred, diazepam exposure would decrease and the proposed interaction direction would reverse. Assay species is recorded as Unknown and human exposure concentrations are unestablished; no insecticide-side GABA-A pharmacodynamic evidence is present in the retained data. PBO mixed ChEMBL records (501.2 nM Potency, one Active and one Not Active call; two 3000 nM IC50 records) are preserved without collapsing to a single activity, and PBO × benzodiazepine is identified as a mechanistic alternative for follow-up. PMID-before-bioassay ordering is applied only as a display tie-break.
+Three CLD gene-expression AIDs (AID 2283680, 2283689, 2283698) record expression change at 6 h, 24 h, and 48 h without direction annotation; induction could lower diazepam exposure and reverse the proposed inhibition direction. Assay species is recorded as Unknown in the source table, and human exposure concentrations are unestablished. No insecticide-side GABA-A pharmacodynamic evidence is present in the retained records. PBO records are mixed (one Active and one Not Active 501.2 nM Potency call; two 3000 nM IC50 records) and PBO × benzodiazepine represents a mechanistic alternative for follow-up. Mixed-exposure effects cannot be classified, Bliss cannot be calculated, and this analysis is not a clinical prediction. PMID-before-bioassay ordering is used only as a display tie-break.
 
-**Table 2. Ranked insecticide–benzodiazepine pair matrix (all six rows).**
+**Table 2. Ranked insecticide–benzodiazepine pair matrix.**
 
 | Rank | Insecticide | Benzodiazepine | Observed (n) | Inferred (n) | PMID-supported | Bioassay-supported |
 |---|---|---|---|---|---|---|
@@ -51,27 +57,27 @@ The CTD direction audit of PMID 24548679 (Reference 2) confirmed that CYP2C19 an
 
 ## 3. Integrated Mechanism and AOP Context
 
-**Figure 1.** Integrated insecticide–benzodiazepine evidence network, generated by `experiment/build_evidence_figures.py`. Solid lines denote observed records or KERs; dashed lines denote inferred or unverified bridges.
+![Integrated insecticide–benzodiazepine evidence network](./experiment/fig1_integrated_network.png)
 
-![Figure 1: Integrated insecticide–benzodiazepine evidence network](../experiment/fig1_integrated_network.png)
+**Figure 1.** Evidence network generated by `experiment/build_evidence_figures.py`, showing solid observed records and KERs alongside dashed inferred bridges.
 
-Benzodiazepines appear at the bottom of the leftmost `Compounds` column in Figure 1. The verified solid chain is KE 64 → KE 669 (KER 667) → KE 682 (KER 683) → KE 616 (KER 684) → AO 613 (KER 630), confirmed on 2026-12-05 through direct AOP-Wiki checks. KER 683 (KE 669 → KE 682) was directly verified on 2026-12-05 as an observed High-evidence relationship; this closes the chain between the synaptic-inhibition reduction and the amplified EPSP step. Only the dashed KEGG GABR target-set → KE 64 pathway hypothesis is retained as an unverified bridge; KE 64 (reduced ionotropic GABA receptor chloride channel conductance) is not a direct effect measurement for any of the five compounds in this audit.
+Benzodiazepines occupy the bottom of the leftmost Compounds column in Figure 1. The retained AOP 10 chain proceeds from KE 64 (Reduction, ionotropic GABA receptor chloride channel conductance) → KER 667 → KE 669 (Reduction, neuronal synaptic inhibition) → KER 683 → KE 682 (Generation, amplified EPSP) → KER 684 → KE 616 (Occurrence, a paroxysmal depolarizing shift) → KER 630 → AO 613 (Occurrence, epileptic seizure). KER 667, 684, and 630 were checked on 2026-11-22/2026-11-23; KER 683 was directly checked on 2026-12-05. Only the dashed KEGG GABR target-set → KE 64 pathway is retained as a hypothesis; KE 64 is not a direct effect measurement for these compounds.
 
 ## 4. Bonus 1: Psychiatric Disease Association
 
-**Figure 2.** Direct Open Targets association heatmap for CYP3A4, CYP2C19, and POR across six psychiatric/neuropsychiatric disease ontology terms (top), with a single bottom summary row of GABA-A six-gene means. N/R = not returned.
+![Direct Open Targets associations for ranked metabolic enzymes and GABA-A six-gene means](./experiment/fig2_neuro_psych_overlap.png)
 
-![Figure 2: Neuropsychiatric overlap heatmap and GABA-A summary row](../experiment/fig2_neuro_psych_overlap.png)
+**Figure 2.** Direct CYP3A4/CYP2C19/POR association heatmap across six psychiatric or neurological disease ontology terms, with a single bottom summary row of GABA-A six-gene means. `N/R = not returned`.
 
-Shared-node CYP2C19 has the strongest MDD association among the CYP/POR group (0.09820), but its absolute score is low and is not independent genetic or causal evidence. Disease ontology IDs are included in Figure 2: MDD MONDO_0002009, Schizophrenia MONDO_0005090, Anxiety disorder MONDO_0005618, Epilepsy MONDO_0005027, Neurotoxicity EFO_0011057, and Focal impaired awareness seizure HP_0002384. The high GABA-A six-gene mean scores — MDD 0.61919, Schizophrenia 0.28827, Anxiety disorder 0.61208 — are driven by the near-saturated `clinical_precedence` component (~0.995–0.997) arising from existing drug targets, and are not independent genetic or causal evidence. Refer to `data/psychiatric_cyp_check.csv` for detailed CYP/POR individual scores. One GSE208338 limitation applies: the DEG CSV (`data/GSE208338_MDD_vs_Control_DEGs_log2FC_gt1_FDR_lt0.05.csv`) has no data rows and cannot be recomputed because the expression matrix, sample metadata, and DEG analysis script are absent from the repository.
+Shared-node CYP2C19 has the strongest MDD association among CYP/POR targets (overall score 0.09820), though its absolute score remains low. GABA-A six-gene means by disease are: MDD 0.61919 (MONDO_0002009), Schizophrenia 0.28827 (MONDO_0005090), Anxiety disorder 0.61208 (MONDO_0005618). High GABA-A scores result from saturation of the `clinical_precedence` component due to existing drug targets; they are not independent genetic or causal evidence. Refer to `data/psychiatric_cyp_check.csv` for detailed CYP/POR scores. GSE208338 DEG CSV has no data rows and cannot be recomputed because the expression matrix, sample metadata, and DEG script are absent.
 
 ## 5. Bonus 2: Pharmacogenomic Population Frequencies
 
-**Figure 3.** 1000 Genomes variant-allele frequency comparison (Global ALL vs East Asian EAS) for CYP2C19 and CYP3A4 star alleles.
+![1000 Genomes variant-allele frequency: Global vs East Asian](./experiment/fig3_pgx_population_diff.png)
 
-![Figure 3: 1000 Genomes population frequency comparison](../experiment/fig3_pgx_population_diff.png)
+**Figure 3.** 1000 Genomes phase 3 variant-allele frequencies for CYP2C19 (*2, *3, *17) and CYP3A4 (*22) comparing global (ALL) and East Asian (EAS) populations.
 
-CYP2C19 is the shared node across both `1 (tie)` pairs, making its pharmacogenomic variability relevant to both top-ranked hypotheses. `CYP2C19*2` and `CYP2C19*3` are loss-of-function/reduced-function alleles more frequent in EAS than in ALL. Population frequencies (rounded to two decimal places): `CYP2C19*2` ALL 22.14%, EAS 31.25%; `CYP2C19*3` ALL 1.42%, EAS 5.56%; `CYP2C19*17` ALL 15.32%, EAS 1.49%; `CYP3A4*22` ALL 1.50%; `CYP3A4*22` EAS is N/R (1000G) because the effect allele was not returned for that population.
+CYP2C19 is shared by both `1 (tie)` pairs. Relevant loss-of-function and reduced-function allele frequencies from retained evidence: CYP2C19 `*2` (rs4244285) is 22.14% globally and 31.25% in EAS; CYP2C19 `*3` (rs4986893) is 1.42% globally and 5.56% in EAS; CYP2C19 `*17` (rs12248560) is 15.32% globally and 1.49% in EAS; CYP3A4 `*22` (rs35599367) is 1.50% globally and N/R (1000G) in EAS.
 
 ## 6. Limitations and Process Audit
 
@@ -79,53 +85,39 @@ CYP2C19 is the shared node across both `1 (tie)` pairs, making its pharmacogenom
 
 | Attempt | Result | What we learned | Improvement (status) |
 |---|---|---|---|
-| Direction-check CTD Permethrin interaction against PMID 24548679 and separate substrate-competition hypothesis (a) | CTD direction is CYP2C19 and CYP3A4 increase permethrin metabolism; not enzyme induction or inhibition | Permethrin × Diazepam substrate-competition framing is supported by both CTD direction and KEGG Drug diazepam metabolism listing | Direction audit completed and hypothesis (a) separated (done) |
-| Separate four inhibitory Prallethrin AIDs from three direction-unrecorded CLD AIDs and note possible direction reversal | Four antagonist AIDs (4.99–8.88 µM) vs three CLD expression-change AIDs (2.84–14.06 µM, direction unrecorded) | CLD records do not establish inhibition; induction could lower diazepam exposure and reverse the proposed direction | Prallethrin inhibition hypothesis explicitly bounded; CLD direction reversal noted (done) |
-| Preserve the ChEMBL live timeout (2026-11-27) and mixed PBO records without collapsing to one activity | All five compounds × two CYP targets timed out; PBO archived ChEMBL rows include one Not Active and two 3000 nM IC50 records | Mixed calls cannot be reduced to a single active claim; PBO × benzodiazepine is a mechanistic alternative | ChEMBL timeout preserved; PBO mixed records retained; PBO alternative flagged (done) |
-| Verify AOP-Wiki KER 683 as a solid link on 2026-12-05 and note GSE208338 has zero rows and cannot be recomputed | KER 683 confirmed observed High evidence; GSE208338 DEG CSV header-only with no matrix or script | The AOP 10 solid chain is now complete; the DEG result is not reproducible from repository inputs | KER 683 verified and GSE208338 limitation documented (done) |
-| Mixed-exposure dose-response (e.g., Bliss) and human exposure-concentration assessment | Not attempted | Mixed-exposure interaction classification requires dose–response data absent from the retained evidence | Mixture Bliss validation and human exposure-concentration assessment (planned; not done here) |
+| Check CTD Permethrin interaction direction against PMID 24548679 and separate substrate-competition hypothesis (a) | CTD direction is enzyme increases permethrin metabolism; verified against PMID | Distinguish substrate competition from inhibition; CTD is a metabolic relationship, not induction or inhibition | Verified CTD direction against PMID 24548679 abstract and segregated hypothesis (a) substrate competition (done) |
+| Separate the four inhibitory Prallethrin AIDs from the three direction-unrecorded CLD AIDs and note possible direction reversal | 4 antagonist AIDs (4.9922–8.8776 µM) vs 3 CLD AIDs (2.84101–14.0582 µM) with no direction | CLD records expression change without direction; induction could lower diazepam exposure and reverse proposed inhibition | Separated antagonist and CLD AIDs; flagged direction uncertainty for CLD records (done) |
+| Preserve the ChEMBL live timeout and mixed PBO records without collapsing them to one activity | 10 timeout/skipped rows; 4 archived PBO activities with mixed calls | ChEMBL is an undated local extract; PBO has one Active and one Not Active 501.2 nM Potency call plus two 3000 nM IC50 records | Preserved ChEMBL timeout date and retained mixed PBO calls separately (done) |
+| Verify the solid AOP-Wiki KER link using the retained check date and note GSE208338 has zero rows | KER 630, 667, 684 checked 2026-11-22/2026-11-23; KER 683 checked 2026-12-05; GSE208338 DEG CSV is header-only | AOP-Wiki KERs are observed; GSE208338 cannot be recomputed because expression matrix, sample metadata, and DEG script are absent | Verified KER links with check dates; documented GSE208338 absence (done) |
+| Mixed-exposure dose-response (e.g. Bliss) and human exposure-concentration assessment | Mixed-exposure data are absent; Bliss cannot be calculated; assay species is Unknown; human exposure unverified | Mixture interaction metrics require dose-response data not available in retained sources | Mixture dose-response/Bliss validation and human exposure-concentration assessment (planned; not done here) |
 
-Mixed-exposure data are absent and Bliss independence cannot be calculated from the retained evidence. Assay species is recorded as Unknown and human exposure concentrations are unverified. PBO ChEMBL records are mixed (Active and Not Active calls, two IC50 records). GSE208338 DEG recomputation is unavailable because the expression matrix, sample metadata, and analysis script are not in the repository. Open Targets associated-disease list counts are returned-result counts (CYP3A4 802, CYP2C19 536, POR 540); list absence is not evidence of no association. This audit is not a clinical prediction, individual risk estimate, or causal finding. Population frequency is not individual risk, and Open Targets association scores are not causal evidence.
-
-**Next steps.** Mixture dose–response validation using Bliss or similar independence models would be required to classify mixed-exposure effects; Prallethrin CLD expression direction (induction vs inhibition) should be resolved before interpreting the three CLD AIDs as supportive of hypothesis (b); and human exposure concentrations for the insecticides and benzodiazepines in the relevant scenarios should be established to contextualize the µM-range bioassay values.
+Next steps include mixture dose-response and Bliss validation to assess combined insecticide–benzodiazepine effects, determination of Prallethrin CLD expression direction to resolve the inhibition-direction uncertainty, and establishment of human exposure concentrations to contextualize assay findings. Mixed-exposure data are absent and Bliss cannot be calculated; assay species is unknown and human exposure is unverified; PBO records are mixed; GSE208338 DEG recomputation is unavailable; Open Targets associated-disease list counts are returned-result counts and list absence is not evidence of no association. This is not a clinical prediction, individual risk estimate, or causal finding. Population frequency is not individual risk and Open Targets scores are not causal evidence.
 
 ## Reproducibility Metadata
 
 | Field | Value |
 |---|---|
 | Coding environment / agent | OpenCode |
-| Model | Solar Pro 4 (Upstage AI) |
+| Model | upstage/solar-pro4 |
 | Context / output limit | 524288 / 131072 |
 | Reasoning effort | max |
-| Run-time report date | 2026-12-17 |
+| Run-time report date | 2026-12-21 |
 | Ranking script | experiment/build_ranked_matrix.py |
 | Figure script | experiment/build_evidence_figures.py |
 | Verbatim report prompt | Follow skill/evidence-report/SKILL.md to audit the retained files in data/ and experiment/ and generate the final English report at report/Final_Report.md. Include the required figures, tables, reproducibility metadata, and references. |
 
 ## References
 
-1. Comparative Toxicogenomics Database (CTD). Chemical D026023 (Permethrin) interaction detail and gene pages for CYP2C19 (GeneID 1557) and CYP3A4 (GeneID 1576). https://ctdbase.org/detail.go?type=chem&acc=D026023 (chemical); https://ctdbase.org/detail.go?type=gene&acc=1557 (CYP2C19); https://ctdbase.org/detail.go?type=gene&acc=1576 (CYP3A4). Local extract; original query date unrecorded. PMID direction verified 2026-11-28.
-
-2. PubMed PMID 24548679 — "Evaluation of the stereoselective biotransformation of permethrin in human liver microsomes: contributions of cytochrome P450 monooxygenases to the formation of estrogenic metabolites." E-utilities abstract retrieval: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24548679&retmode=xml. PMID page: https://pubmed.ncbi.nlm.nih.gov/24548679/. Verified 2026-11-28.
-
-3. PubChem BioAssay. Seven Prallethrin AIDs: 1671197 (https://pubchem.ncbi.nlm.nih.gov/bioassay/1671197), 2284395 (https://pubchem.ncbi.nlm.nih.gov/bioassay/2284395), 1671201 (https://pubchem.ncbi.nlm.nih.gov/bioassay/1671201), 2284096 (https://pubchem.ncbi.nlm.nih.gov/bioassay/2284096), 2283680 (https://pubchem.ncbi.nlm.nih.gov/bioassay/2283680), 2283689 (https://pubchem.ncbi.nlm.nih.gov/bioassay/2283689), 2283698 (https://pubchem.ncbi.nlm.nih.gov/bioassay/2283698). PUG-REST assay summary endpoint per AID. All seven verified 2026-11-28; assay species Unknown.
-
-4. ChEMBL. European Bioinformatics Institute. Compound activity API: https://www.ebi.ac.uk/chembl/api/data/activity.json. Local extract for CHEMBL1525 (Permethrin), CHEMBL1876311 (Prallethrin), CHEMBL1201131 (PBO), CHEMBL3095 (Alprazolam), CHEMBL521 (Diazepam) against CHEMBL340 (CYP3A4) and CHEMBL3622 (CYP2C19). Undated local extract; live lookup timed out 2026-11-27.
-
-5. UniProt. REST batch accession check: https://rest.uniprot.org/uniprotkb/accessions?accessions=P08684,P33261,P10510,P14867,P47869,P34903,P31644,P47870,P18507. HTTP 200, 844,211 bytes, checked 2026-11-29. Individual entries: P08684 (CYP3A4), P33261 (CYP2C19), P10510 (POR), P14867 (GABRA1), P47869 (GABRA2), P34903 (GABRA3), P31644 (GABRA5), P47870 (GABRB2), P18507 (GABRG2).
-
-6. Ensembl Variation / 1000 Genomes phase 3. Variant allele frequency API per rsID: rs4244285 (https://rest.ensembl.org/variation/human/rs4244285?pops=1), rs4986893 (https://rest.ensembl.org/variation/human/rs4986893?pops=1), rs12248560 (https://rest.ensembl.org/variation/human/rs12248560?pops=1), rs35599367 (https://rest.ensembl.org/variation/human/rs35599367?pops=1). Retrieves `CYP2C19*2`, `CYP2C19*3`, `CYP2C19*17`, and `CYP3A4*22` frequencies. Checked 2026-11-27.
-
-7. Open Targets Platform. GraphQL API: https://api.platform.opentargets.org/api/v4/graphql. 18 GABA-A gene–disease pairs (GABRA1, GABRA2, GABRA3, GABRA5, GABRB2, GABRG2 × MDD MONDO_0002009, Schizophrenia MONDO_0005090, Anxiety disorder MONDO_0005618) and 46 CYP/POR direct-target rows (CYP3A4 ENSG00000160868, CYP2C19 ENSG00000165841, POR ENSG00000127948). Checked 2026-11-27.
-
-8. KEGG Drug. Diazepam D00293 (https://rest.kegg.jp/get/dr:D00293) and Alprazolam D00225 (https://rest.kegg.jp/get/dr:D00225). TARGET and METABOLISM fields inspected. Checked 2026-11-27.
-
-9. International Narcotics Control Board (INCB). Green List, 36th edition (2025), Schedule IV psychotropic substances. Alprazolam PA 004 (CAS 28981-97-7; CID 2118), Diazepam PD 006 (CAS 439-14-5; CID 3016). https://www.incb.org/incb/uploads/documents/Psychotropics/forms/greenlist/2026/2510307E.pdf. Checked 2026-11-23.
-
-10. ClinicalTrials.gov. NCT02288637 — Randomized 2×2 factorial LLIN/IRS trial of piperonyl butoxide (PBO), n=3,840, Completed. https://clinicaltrials.gov/study/NCT02288637. Checked 2026-11-06.
-
-11. Gene Expression Omnibus (GEO). GSE208338 — MDD vs control postmortem DLPFC expression (GPL5188; PMID 40253403). https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE208338. Metadata checked 2026-11-23; DEG CSV has zero data rows and cannot be recomputed.
-
-12. STRING v12.5. CYP3A4–POR functional association (combined score 0.979). https://string-db.org. Checked 2026-11-06.
-
-13. AOP-Wiki. AOP 10 (GABAergic inhibition dysfunction). Key events: KE 64 — Reduction, ionotropic GABA receptor chloride channel conductance (https://aopwiki.org/events/64); KE 669 — Reduction, neuronal synaptic inhibition (https://aopwiki.org/events/669); KE 682 — Generation, amplified excitatory postsynaptic potential (EPSP) (https://aopwiki.org/events/682); KE 616 — Occurrence, a paroxysmal depolarizing shift (https://aopwiki.org/events/616); AO 613 — Occurrence, epileptic seizure (https://aopwiki.org/events/613). Key event relationships: KER 667 (KE 64 → KE 669; checked 2026-11-22/2026-11-23); KER 683 (KE 669 → KE 682; directly checked 2026-12-05, https://aopwiki.org/relationships/683); KER 684 (KE 682 → KE 616; checked 2026-11-22/2026-11-23); KER 630 (KE 616 → AO 613; checked 2026-11-22/2026-11-23). AOP page: https://aopwiki.org/aops/10.
+1. CTD (Comparative Toxicogenomics Database). Permethrin (D026023) interaction with CYP2C19 (1557) and CYP3A4 (1576). Local extract; original query date unrecorded. PMID 24548679 direction verified 2026-11-28. Source path: `data/ctd_direction_audit.csv`. CTD detail: https://ctdbase.org/detail.go?type=chem&acc=D026023
+2. PubMed PMID 24548679. E-utilities abstract retrieval. Verified 2026-11-28. Source path: `data/ctd_direction_audit.csv` (abstract fields). URL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24548679&retmode=xml
+3. PubChem. Prallethrin bioassay AIDs: 1671197, 1671201, 2283680, 2283689, 2283698, 2284096, 2284395. Verified 2026-11-28. Source path: `data/pubchem_aids.csv`. AID URLs: https://pubchem.ncbi.nlm.nih.gov/bioassay/1671197, https://pubchem.ncbi.nlm.nih.gov/bioassay/1671201, https://pubchem.ncbi.nlm.nih.gov/bioassay/2283680, https://pubchem.ncbi.nlm.nih.gov/bioassay/2283689, https://pubchem.ncbi.nlm.nih.gov/bioassay/2283698, https://pubchem.ncbi.nlm.nih.gov/bioassay/2284096, https://pubchem.ncbi.nlm.nih.gov/bioassay/2284395
+4. ChEMBL. Local extract; live lookup timeout 2026-11-27. Source path: `data/expanded_db_evidence.csv` (ChEMBL rows), `data/chembl_availability_data.json`. Archived PBO activities: https://www.ebi.ac.uk/chembl/api/data/activity.json?molecule_chembl_id=CHEMBL1201131&target_chembl_id=CHEMBL340
+5. UniProt. Human reviewed entries for CYP3A4 (P08684), CYP2C19 (P33261), POR (P10510), GABRA1 (P14867), GABRA2 (P47869), GABRA3 (P34903), GABRA5 (P31644), GABRB2 (P47870), GABRG2 (P18507). Batch accession check URL: https://rest.uniprot.org/uniprotkb/accessions?accessions=P08684,P33261,P10510,P14867,P47869,P34903,P31644,P47870,P18507. Verified 2026-11-29. Source path: `data/expanded_db_evidence.csv` (UniProt rows).
+6. Ensembl/1000 Genomes. CYP2C19 variant rs4244285 (allele `*2`), rs4986893 (allele `*3`), rs12248560 (allele `*17`); CYP3A4 variant rs35599367 (allele `*22`). Retrieved 2026-11-27. Source path: `data/pgx_cyp2c19_cyp3a4.csv`. Variant URLs: https://rest.ensembl.org/variation/human/rs4244285?pops=1, https://rest.ensembl.org/variation/human/rs4986893?pops=1, https://rest.ensembl.org/variation/human/rs12248560?pops=1, https://rest.ensembl.org/variation/human/rs35599367?pops=1
+7. Open Targets. CYP3A4, CYP2C19, POR psychiatric disease associations; GABA-A six-gene disease means. Retrieved 2026-11-27. Source path: `data/psychiatric_cyp_check.csv`, `data/psychiatric_disease_evidence.csv`. API: https://api.platform.opentargets.org/api/v4/graphql
+8. KEGG Drug. Diazepam (D00293), Alprazolam (D00225) metabolism and target fields. Retrieved 2026-11-27. Source path: `data/expanded_db_evidence.csv` (KEGG Drug rows). URL: https://rest.kegg.jp/get/dr:D00293, https://rest.kegg.jp/get/dr:D00225
+9. INCB. Green List, 36th edition (2025), Schedule IV, pp. 9–10. Alprazolam (PA 004), Diazepam (PD 006). Checked 2026-11-23. URL: https://www.incb.org/incb/uploads/documents/Psychotropics/forms/greenlist/2026/2510307E.pdf
+10. ClinicalTrials.gov. NCT02288637 (PBO malaria trial). Checked 2026-11-06. Source path: `experiment/evidence_table.csv`. URL: https://clinicaltrials.gov/study/NCT02288637
+11. GEO. GSE208338 MDD vs control DEG panel. Header-only; no data rows. Checked 2026-11-27. Source path: `data/GSE208338_MDD_vs_Control_DEGs_log2FC_gt1_FDR_lt0.05.csv`. URL: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE208338
+12. STRING. CYP3A4–POR functional association (combined score 0.979). Checked 2026-11-06. Source path: `experiment/evidence_table.csv`. URL: https://string-db.org
+13. AOP-Wiki. AOP 10: KE 64, KE 669, KE 682, KE 616, AO 613; KER 630, 667, 683, 684. Checked 2026-11-22/2026-11-23; KER 683 checked 2026-12-05. Source path: `experiment/evidence_table.csv`. URLs: https://aopwiki.org/events/64, https://aopwiki.org/events/669, https://aopwiki.org/events/682, https://aopwiki.org/events/616, https://aopwiki.org/events/613, https://aopwiki.org/relationships/683
